@@ -1,0 +1,28 @@
+{
+    "cSpell.words": [
+        "anyio",
+        "autoflush",
+        "beautifulsoup",
+        "certifi",
+        "cffi",
+        "colorama",
+        "dateutil",
+        "dnspython",
+        "fastapi",
+        "idna",
+        "lxml",
+        "numpy",
+        "onupdate",
+        "platformdirs",
+        "pycparser",
+        "pydantic",
+        "pytz",
+        "sessionmaker",
+        "soupsieve",
+        "starlette",
+        "tzdata",
+        "urllib",
+        "uvicorn",
+        "yfinance"
+    ]
+}
