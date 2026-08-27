@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, EmailStr
 from typing import List, Optional
 from datetime import datetime
 from enum import Enum
@@ -8,23 +8,42 @@ class OrderTypeEnum(str, Enum):
     SELL = "SELL"
 
 class UserRegister(BaseModel):
-    username: str = Field(..., min_length=3, max_length=50)
-    email: str
-    password: str = Field(..., min_length=4)
+    username: str = Field(..., min_length=3, max_length=50, description="Unique username")
+    email: EmailStr = Field(..., description="Valid email address")
+    password: str = Field(..., min_length=6, description="Password must be at least 6 characters")
 
 class UserLogin(BaseModel):
     username: str
     password: str
 
 class TradeRequest(BaseModel):
-    ticker: str
-    quantity: int = Field(..., gt=0)
+    ticker: str = Field(..., description="Stock ticker symbol (e.g., AAPL)")
+    quantity: int = Field(..., gt=0, description="Number of shares to trade")
     trade_type: OrderTypeEnum
+
+# Deposit/Withdraw Schemas
+class DepositRequest(BaseModel):
+    amount: float = Field(..., gt=0, description="Amount to deposit")
+
+class WithdrawRequest(BaseModel):
+    amount: float = Field(..., gt=0, description="Amount to withdraw")
+
+class TransactionResponse(BaseModel):
+    id: int
+    user_id: int
+    transaction_type: str
+    amount: float
+    balance_after: float
+    timestamp: Optional[datetime] = None
+    
+    model_config = ConfigDict(from_attributes=True)
 
 class StockResponse(BaseModel):
     ticker: str
     company_name: str
+    sector: Optional[str] = None
     current_price: float
+    updated_at: Optional[datetime] = None
 
     model_config = ConfigDict(from_attributes=True)
 

@@ -23,6 +23,12 @@
         "tzdata",
         "urllib",
         "uvicorn",
-        "yfinance"
+        "yfinance",
+        "vercel",
+        "yticker",
+        "SPDR",
+        "pwdlib",
+        "XTRIA",
+        "demouser",
     ]
 }
